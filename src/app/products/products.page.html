@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Products</ion-title>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">Back</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Product Cards -->
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let product of products">
+        <ion-card (click)="openBarcodeModal(product)">
+          <ion-card-content>
+            <ion-grid>
+              <ion-row>
+                <!-- Left: Dummy QR Code Image -->
+                <ion-col size="4">
+                  <img src="assets/dummy-qr.png" alt="Dummy QR Code" style="width: 100%; height: auto;" />
+                </ion-col>
+
+                <!-- Middle: Product Name and Price -->
+                <ion-col size="8">
+                  <h2><strong>Name:</strong> {{ product.name }}</h2>
+                  <p><strong>Price:</strong> ₹{{ product.price }}</p>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Barcode Modal -->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="closeBarcodeModal()">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Barcode</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="closeBarcodeModal()">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding">
+        <div *ngIf="selectedProduct" class="barcode-container">
+          <h2>{{ selectedProduct.name }}</h2>
+          <p>Price: ₹{{ selectedProduct.price }}</p>
+          <!-- Display Barcode -->
+          <svg [attr.id]="'barcode-' + selectedProduct.key" class="barcode"></svg>
+          <!-- Display Barcode Value -->
+          <p class="barcode-value">{{ selectedProduct.key }}</p>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

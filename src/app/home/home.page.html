@@ -1,0 +1,105 @@
+<!-- home.page.html -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Retail Barcode System</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Barcode Generator Section -->
+  <ion-card class="generator-card">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">
+        <ion-icon name="barcode-outline" class="section-icon"></ion-icon>
+        Barcode Generator
+      </ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <ion-item class="input-item">
+        <ion-label position="floating">Product Name</ion-label>
+        <ion-input type="text" [(ngModel)]="product.name" clearInput></ion-input>
+      </ion-item>
+      
+      <ion-item class="input-item">
+        <ion-label position="floating">Price (₹)</ion-label>
+        <ion-input type="number" [(ngModel)]="product.price" clearInput></ion-input>
+      </ion-item>
+      
+      <div class="button-group">
+        <ion-button expand="block" color="primary" (click)="generateBarcode()">
+          <ion-icon name="qr-code-outline" slot="start"></ion-icon>
+          Generate
+        </ion-button>
+        
+        <ion-button expand="block" fill="outline" color="medium" (click)="clearGenerator()">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Clear
+        </ion-button>
+      </div>
+
+      <!-- Generated Barcode Display -->
+      <div *ngIf="barcodeValue" class="barcode-display">
+        <svg #barcode class="barcode"></svg>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Barcode Scanner Section -->
+  <ion-card class="scanner-card">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">
+        <ion-icon name="scan-outline" class="section-icon"></ion-icon>
+        Barcode Scanner
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="ion-text-center">
+      <ion-button expand="block" color="secondary" (click)="scanBarcode()">
+        <ion-icon name="camera-outline" slot="start"></ion-icon>
+        Scan Product
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Scanned Products Bill - Only shown when products are scanned -->
+  <ion-card *ngIf="scannedProducts.length > 0" class="bill-card">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">
+        <ion-icon name="receipt-outline" class="section-icon"></ion-icon>
+        Your Bill
+      </ion-card-title>
+    </ion-card-header>
+    
+    <ion-card-content>
+      <ion-list lines="full">
+        <ion-item *ngFor="let product of scannedProducts" class="product-item">
+          <ion-label>
+            <h3>{{ product.name }}</h3>
+            <p>₹{{ product.price | number:'1.2-2' }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+      
+      <ion-item class="total-item">
+        <ion-label><strong>Total</strong></ion-label>
+        <ion-text color="primary"><strong>₹{{ getTotalBill() | number:'1.2-2' }}</strong></ion-text>
+      </ion-item>
+      
+      <ion-button expand="block" fill="outline" color="danger" (click)="clearScannedProducts()">
+        <ion-icon name="trash-bin-outline" slot="start"></ion-icon>
+        Clear Bill
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+  <!-- Add this button after Barcode Scanner Card -->
+<ion-button expand="block" color="success" (click)="goToReports()">
+  <ion-icon name="analytics-outline" slot="start"></ion-icon>
+  View Reports
+</ion-button>
+<!-- <ion-button expand="block" color="tertiary" (click)="goToPreviousScans()">
+  <ion-icon name="time-outline" slot="start"></ion-icon>
+  Previous Scans
+</ion-button> -->
+
+
+</ion-content>

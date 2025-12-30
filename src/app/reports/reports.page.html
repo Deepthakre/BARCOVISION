@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Sales Report</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Chart Type Selection -->
+  <ion-segment [(ngModel)]="selectedChartType" (ionChange)="onChartTypeChange($event)">
+    <ion-segment-button value="doughnut">
+      Doughnut Chart
+    </ion-segment-button>
+    <ion-segment-button value="bar">
+      Bar Chart
+    </ion-segment-button>
+    <ion-segment-button value="line">
+      Line Chart
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Canvas for displaying the chart -->
+  <div style="height: 400px; position: relative;">
+    <canvas #salesChart></canvas>
+  </div>
+</ion-content>

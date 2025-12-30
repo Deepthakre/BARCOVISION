@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Previous Scanned Products</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngFor="let product of scannedProducts">
+    <ion-card-header>
+      <ion-card-title>{{ product.name }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Price: ₹{{ product.price | number: '1.2-2' }}</p>
+      <p>Date: {{ product.date | date: 'medium' }}</p>
+    </ion-card-content>
+    
+  </ion-card>
+
+  <ion-button expand="block" color="medium" (click)="goBack()">
+    <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+    Back to Home
+  </ion-button>
+</ion-content>

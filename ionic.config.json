@@ -1,0 +1,7 @@
+{
+  "name": "BarcoVision",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}
